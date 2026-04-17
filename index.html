@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>for my favorite person</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #f0f9ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 💙 LOVE OVERLAY */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+    animation: fall linear forwards;
+    z-index: 0;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+.card {
+    width: 90%;
+    max-width: 360px;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 2;
+}
+
+button {
+    padding: 10px 22px;
+    border-radius: 20px;
+    border: none;
+    background: #60a5fa;
+    color: white;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+#opening {
+    display: none;
+}
+
+#opening img {
+    width: 140px;
+    border-radius: 20px;
+}
+
+#opening h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #3b82f6;
+}
+
+#memory {
+    display: none;
+}
+
+#memory h2 {
+    font-family: 'Playfair Display', serif;
+    color: #3b82f6;
+}
+
+#slide {
+    width: 220px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+#photoText {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #333;
+    white-space: pre-line;
+}
+
+#text {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #333;
+    white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<button onclick="start()">open</button>
+
+<div id="opening">
+    <img src="emu.jpg">
+    <h1>Happy Birthday Apiss! ❤️</h1>
+</div>
+
+<div id="memory">
+    <h2>core memory XD</h2>
+
+    <img id="slide">
+
+    <p id="photoText"></p>
+
+    <!-- 💙 BACK + NEXT -->
+    <button onclick="backPhoto()">back</button>
+    <button id="nextBtn" onclick="nextPhoto()">next</button>
+</div>
+
+<div id="text"></div>
+
+</div>
+
+<audio id="music" src="lagu.mp3"></audio>
+
+<script>
+
+let photos = [
+  {
+    img: "1.jpg",
+    text: "foto inituh waktu kedua kalinya kita photobooth di roblox gasi? ehehek, dan yaa w matching outfits, how cute :p"
+  },
+  {
+    img: "2.jpg",
+    text: "inii waktu kitaa main menkrep barengg, jd kangen main menkrep bareng deh ehehek, when main lagii apis? :O"
+  },
+  {
+    img: "3.jpg",
+    text: "kalo ini pas kita maiin stumble guys hehek, tapi ini aga ngeselin si stumblenya, gabisa main ramean di rank, n selaluu ngebug, huhuu :("
+  },
+  {
+    img: "4.jpg",
+    text: "INI JG LUCU WKEKWK, soalnya mapnya lg viral tuh di tiktok, terus sm sm biru lagi ava kitaa, tempatnya jg kebiru2an gitu, lucuk!"
+  },
+  {
+    img: "5.jpg",
+    text: "ehehek initu kita pas awal2 meet bgt woi, bulan juli bgt 😳❤️, yang ini nih pertama kali kt nyobain photobooth wwkkeekwwk, soalnya ava kt matching sih, rugi kalo ngga difoto :p, teruus aku edit gini, eh lucu, kayak... umm siapaa yaaa 😳"
+  }
+];
+
+let index = 0;
+let i = 0;
+
+/* START */
+function start() {
+    document.querySelector("button").style.display = "none";
+
+    let music = document.getElementById("music");
+    music.play();
+
+    startHearts();
+
+    document.getElementById("opening").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("opening").style.display = "none";
+        document.getElementById("memory").style.display = "block";
+        update();
+    }, 2500);
+}
+
+/* UPDATE FOTO */
+function update() {
+    document.getElementById("slide").src = photos[index].img;
+    document.getElementById("photoText").innerText = photos[index].text;
+}
+
+/* NEXT */
+function nextPhoto() {
+    if (index < photos.length - 1) {
+        index++;
+        update();
+    } else {
+        document.getElementById("memory").style.display = "none";
+        typeText();
+    }
+}
+
+/* BACK (FIXED) */
+function backPhoto() {
+    if (index > 0) {
+        index--;
+        update();
+    }
+}
+
+/* TEXT (TIDAK DIUBAH SAMA SEKALI) */
+let text = `dann, kita sampee di inti isi webnyaa 😳❤️
+yeaayy yeeaay, happy birthday yaa apiss 🤍
+
+semoga di umur kamu yang sekarang, kamu selalu diberi kesehatan, dipermudah semua urusan, dan dilancarkan apa pun yang kamu jalani.
+
+semoga kamu bisa jadi pribadi yang lebih baik dari sebelumnyaa, lebih kuat dalam menghadapi hal-hal yang berat, n lebih tenang dalam menjalani hidup.
+
+aku juga doain semoga hal-hal baik selalu deket sama kamuu, dan kamu dijauhkan dari hal-hal yang bikin kamu capee atau nyakitin:).
+
+semoga semua yang kamu usahakan ga sia-sia, dan suatu saat bisa jadi sesuatu yang kamu banggainn.
+
+sekali lagi, happyy birthdayy apiss 🤍
+`;
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 25);
+    }
+}
+
+/* 💙 DREAMY HEARTS */
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "🤍";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (10 + Math.random() * 12) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 9000);
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
